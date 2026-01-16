@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Michael Madu — Portfolio</title>
+    
+    <!-- Plus Jakarta Sans - friendly, modern font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #0c0a09;
+            --color-surface: #1c1917;
+            --color-text: #fafaf9;
+            --color-text-muted: #a8a29e;
+            --color-accent: #f97316;
+            --color-accent-soft: #fb923c;
+            --color-accent-glow: rgba(249, 115, 22, 0.15);
+            --color-warm: #fbbf24;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Video Header */
+        .video-header {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .background-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(12, 10, 9, 0.3) 0%,
+                rgba(12, 10, 9, 0.4) 40%,
+                rgba(12, 10, 9, 0.95) 100%
+            );
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+            animation: fadeUp 1.2s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-eyebrow {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-accent-soft);
+            margin-bottom: 1.5rem;
+            animation: fadeUp 1.2s ease-out 0.2s both;
+        }
+
+        .header-title {
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 1.2s ease-out 0.3s both;
+        }
+
+        .header-title .accent {
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-warm) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-subtitle {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--color-text-muted);
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            animation: fadeUp 1.2s ease-out 0.4s both;
+        }
+
+        .scroll-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border: 1px solid rgba(249, 115, 22, 0.4);
+            background: rgba(249, 115, 22, 0.08);
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeUp 1.2s ease-out 0.5s both;
+        }
+
+        .scroll-btn:hover {
+            background: var(--color-accent);
+            color: var(--color-bg);
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px var(--color-accent-glow);
+        }
+
+        .scroll-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .scroll-btn:hover svg {
+            transform: translateY(3px);
+        }
+
+        /* About Section */
+        #about {
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-number {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-accent);
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(249, 115, 22, 0.5), transparent);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .bio-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .bio-content {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .bio-text {
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--color-text-muted);
+            line-height: 1.9;
+        }
+
+        .bio-text .highlight {
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        .bio-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding-left: 2rem;
+            border-left: 1px solid rgba(249, 115, 22, 0.25);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-warm) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Projects Section */
+        #projects {
+            padding: 4rem 2rem 8rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Animated Gradient Border Keyframes */
+        @keyframes rotateBorder {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Project Card with Animated Gradient Border */
+        .project-card {
+            position: relative;
+            background: var(--color-surface);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            isolation: isolate;
+        }
+
+        /* The animated gradient border */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(
+                from 0deg,
+                #00d4ff,
+                #7b2dff,
+                #ff2d7b,
+                #ff7b2d,
+                #00d4ff
+            );
+            transform-origin: center;
+            animation: rotateBorder 3s linear infinite;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -2;
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+
+        /* Inner background to create the border effect */
+        .project-card::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: var(--color-surface);
+            border-radius: 14px;
+            z-index: -1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(123, 45, 255, 0.15),
+                0 0 60px rgba(0, 212, 255, 0.1);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-image {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1c1917 0%, #0c0a09 100%);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            position: relative;
+            padding: 1.75rem;
+        }
+
+        .project-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-accent-soft);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-title {
+            background: linear-gradient(135deg, #00d4ff 0%, #7b2dff 50%, #ff2d7b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-description {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        .project-link-indicator {
+            position: absolute;
+            top: 1.75rem;
+            right: 1.75rem;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(123, 45, 255, 0.4);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translate(-10px, 10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-link-indicator svg {
+            width: 14px;
+            height: 14px;
+            color: #7b2dff;
+        }
+
+        .project-card:hover .project-link-indicator {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(249, 115, 22, 0.1);
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+        }
+
+        .footer-text .accent {
+            color: var(--color-accent-soft);
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .connect-widget {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .connect-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            margin-right: 0.25rem;
+        }
+
+        .connect-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--color-surface);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .connect-link:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--color-accent-glow);
+        }
+
+        .connect-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-divider {
+            width: 1px;
+            height: 24px;
+            background: rgba(249, 115, 22, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .footer-divider {
+                width: 60px;
+                height: 1px;
+            }
+        }
+
+        /* Subtle grain overlay */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body>
+    <div class="grain-overlay"></div>
+
+    <header class="video-header">
+        <video autoplay loop muted playsinline class="background-video">
+            <source src="main_vid.mov" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+
+        <div class="header-content">
+            <p class="header-eyebrow">Developer & Creator</p>
+            <h1 class="header-title">Michael <span class="accent">Madu</span></h1>
+            <p class="header-subtitle">Welcome to my learning portfolio — a curated collection of projects and experiences from my journey in tech.</p>
+            <a href="#about" class="scroll-btn">
+                Explore
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Biography</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="bio-content">
+            <p class="bio-text">
+                I was born and raised in <span class="highlight">Nigeria</span>, where I excelled throughout elementary, middle, and my first year of high school. In the latter years of my education, my parents and I decided it would be best to continue my studies overseas.
+                <br><br>
+                In search of <span class="highlight">higher quality education</span> and greater opportunities, I arrived in Canada ready to explore everything this new environment had to offer. After completing high school — graduating with distinction as an <span class="highlight">Ontario Scholar</span> — I chose to pursue higher education at the prestigious <span class="highlight">McMaster University</span>.
+            </p>
+
+            <div class="bio-stats">
+                <div class="stat-item">
+                    <span class="stat-value">McMaster</span>
+                    <span class="stat-label">University</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">Ontario</span>
+                    <span class="stat-label">Scholar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">Projects</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="projects-grid">
+            <a href="https://trueform-portfolio.netlify.app/" class="project-card">
+                <div class="project-image">
+                    <img src="trueform.png" alt="TrueForm - Fitness form analysis app">
+                </div>
+                <div class="project-content">
+                    <p class="project-number">Project 01</p>
+                    <h3 class="project-title">TrueForm</h3>
+                    <p class="project-description">Building the future of personal fitness training through intelligent form analysis.</p>
+                    <div class="project-link-indicator">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://java-asteroid-game-portfolio.netlify.app/" class="project-card">
+                <div class="project-image">
+                    <img src="asteroid_page_cover.png" alt="Asteroid Game - Space shooter arcade game">
+                </div>
+                <div class="project-content">
+                    <p class="project-number">Project 02</p>
+                    <h3 class="project-title">Asteroid Game</h3>
+                    <p class="project-description">A classic arcade-style space shooter reimagined with modern graphics and engaging gameplay.</p>
+                    <div class="project-link-indicator">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">Designed with <span class="accent">intention</span> — Built with passion</p>
+            <div class="footer-divider"></div>
+            <div class="connect-widget">
+                <span class="connect-label">Connect</span>
+                <a href="https://github.com/michael-0077" target="_blank" rel="noopener noreferrer" class="connect-link" title="GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/michael-chukwunnonso-madu-54727337b" target="_blank" rel="noopener noreferrer" class="connect-link" title="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="mailto:michael.madu914@gmail.com" class="connect-link" title="Email">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="M22 7l-10 6L2 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
